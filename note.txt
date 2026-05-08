@@ -1,0 +1,8 @@
+0UYrb89xZInObeOe
+
+jagathkrishna468_db_user
+
+
+mongodb+srv://jagathkrishna468_db_user:0UYrb89xZInObeOe@cluster0.ogvok8k.mongodb.net/?appName=Cluster0
+
+MONGO_URI = "mongodb+srv://jagathkrishna468_db_user:RSgG8IUnVTxHOPVw@cluster0.ljbdspc.mongodb.net/emp-mng"

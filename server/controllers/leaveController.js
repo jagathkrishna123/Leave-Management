@@ -16,6 +16,7 @@ export const applyLeave = async (req, res) => {
   }
 }
 
+// used in admin side
 export const getAllLeaves = async (req, res) => {
 
   try {
@@ -56,6 +57,9 @@ export const updateLeaveStatus = async (req, res) => {
       },
       { new: true }
     )
+
+      console.log(leave)
+
 
     res.json(leave)
 

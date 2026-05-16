@@ -1,10 +1,18 @@
 import Employee from "../models/Employee.js"
+import bcrypt from "bcrypt"
 
 export const addEmployee = async (req, res) => {
 
   try {
 
-    const employee = await Employee.create(req.body)
+     // hash password
+    const hashedPassword = await bcrypt.hash(req.body.password, 10)
+
+
+    const employee = await Employee.create({
+      ...req.body,
+      password: hashedPassword
+    })
 
     res.json({
       success: true,
@@ -36,6 +44,8 @@ export const getEmployees = async (req, res) => {
   }
 }
 
+
+
 export const getEmployee = async (req, res) => {
 
   try {
@@ -56,7 +66,7 @@ export const updateEmployee = async (req, res) => {
     const employee = await Employee.findByIdAndUpdate(
       req.params.id,
       req.body,
-      { new: true }
+      { new: true } // tells to Return the UPDATED document instead of the OLD document.
     )
 
     res.json(employee)

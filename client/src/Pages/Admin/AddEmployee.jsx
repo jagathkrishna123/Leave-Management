@@ -1,11 +1,10 @@
-import React from 'react'
+import React from "react";
 import axios from "axios";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 const AddEmployee = () => {
-
-      const navigate = useNavigate()
+  const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
     name: "",
@@ -14,119 +13,178 @@ const AddEmployee = () => {
     phone: "",
     department: "",
     joinDate: "",
-    salary: ""
-  })
+    salary: "",
+  });
 
   const handleChange = (e) => {
-
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
-    })
-  }
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  // const handleSubmit = async (e) => {
+
+  //   e.preventDefault()
+
+  //   try {
+
+  //     await axios.post("http://localhost:4000/api/employees/add",formData)
+
+  //     navigate("/admin/admin-employee")
+
+  //   } catch (error) {
+  //     console.log(error)
+  //   }
+  // }
 
   const handleSubmit = async (e) => {
-
-    e.preventDefault()
+    e.preventDefault();
 
     try {
-
-      await axios.post(
+      const response = await axios.post(
         "http://localhost:4000/api/employees/add",
-        formData
-      )
+        formData,
+      );
 
-      navigate("/admin/admin-employee")
+      if (response.data.success) {
+        alert("Employee added successfully");
 
+        navigate("/admin/admin-employee");
+      } else {
+        alert(response.data.message);
+      }
     } catch (error) {
-      console.log(error)
+      console.log(error);
+
+      alert("Something went wrong");
     }
-  }
+  };
+
+
+  
   return (
-     <div className="bg-white p-6 rounded shadow">
+    <div className="min-h-screen bg-gray-100 flex justify-center items-start py-10">
+      <div className="bg-white w-full max-w-4xl p-8 rounded-2xl shadow-xl">
+        {/* Heading */}
+        <div className="mb-8">
+          <h1 className="text-4xl font-bold text-gray-800">Add Employee</h1>
 
-      <h1 className="text-3xl font-bold mb-6">
-        Add Employee
-      </h1>
+          <p className="text-gray-500 mt-2">
+            Fill in the employee details below
+          </p>
+        </div>
 
-      <form
-        onSubmit={handleSubmit}
-        className="grid grid-cols-2 gap-5"
-      >
+        {/* Form */}
+        <form onSubmit={handleSubmit} className="grid grid-cols-2 gap-6">
+          {/* Name */}
+          <div className="flex flex-col">
+            <label className="mb-2 font-medium text-gray-700">Full Name</label>
 
-        <input
-          type="text"
-          name="name"
-          placeholder="Name"
-          className="border p-2"
-          onChange={handleChange}
-        />
+            <input
+              type="text"
+              name="name"
+              placeholder="Enter employee name"
+              className="border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              onChange={handleChange}
+            />
+          </div>
 
-        <input
-          type="email"
-          name="email"
-          placeholder="Email"
-          className="border p-2"
-          onChange={handleChange}
-        />
+          {/* Email */}
+          <div className="flex flex-col">
+            <label className="mb-2 font-medium text-gray-700">
+              Email Address
+            </label>
 
-        <input
-          type="password"
-          name="password"
-          placeholder="Password"
-          className="border p-2"
-          onChange={handleChange}
-        />
+            <input
+              type="email"
+              name="email"
+              placeholder="Enter email address"
+              className="border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              onChange={handleChange}
+            />
+          </div>
 
-        <input
-          type="text"
-          name="phone"
-          placeholder="Phone"
-          className="border p-2"
-          onChange={handleChange}
-        />
+          {/* Password */}
+          <div className="flex flex-col">
+            <label className="mb-2 font-medium text-gray-700">Password</label>
 
-        <select
-          name="department"
-          className="border p-2"
-          onChange={handleChange}
-        >
+            <input
+              type="password"
+              name="password"
+              placeholder="Enter password"
+              className="border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              onChange={handleChange}
+            />
+          </div>
 
-          <option value="">
-            Select Department
-          </option>
+          {/* Phone */}
+          <div className="flex flex-col">
+            <label className="mb-2 font-medium text-gray-700">
+              Phone Number
+            </label>
 
-          <option value="HR">HR</option>
-          <option value="Marketing">Marketing</option>
-          <option value="Sales">Sales</option>
-          <option value="IT">IT</option>
-          <option value="Design">Design</option>
+            <input
+              type="text"
+              name="phone"
+              placeholder="Enter phone number"
+              className="border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              onChange={handleChange}
+            />
+          </div>
 
-        </select>
+          {/* Department */}
+          <div className="flex flex-col">
+            <label className="mb-2 font-medium text-gray-700">Department</label>
 
-        <input
-          type="date"
-          name="joinDate"
-          className="border p-2"
-          onChange={handleChange}
-        />
+            <select
+              name="department"
+              className="border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              onChange={handleChange}
+            >
+              <option value="">Select Department</option>
 
-        <input
-          type="number"
-          name="salary"
-          placeholder="Salary"
-          className="border p-2"
-          onChange={handleChange}
-        />
+              <option value="HR">HR</option>
+              <option value="Marketing">Marketing</option>
+              <option value="Sales">Sales</option>
+              <option value="IT">IT</option>
+              <option value="Design">Design</option>
+            </select>
+          </div>
 
-        <button className="bg-blue-600 text-white py-2">
-          Add Employee
-        </button>
+          {/* Join Date */}
+          <div className="flex flex-col">
+            <label className="mb-2 font-medium text-gray-700">Join Date</label>
 
-      </form>
+            <input
+              type="date"
+              name="joinDate"
+              className="border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              onChange={handleChange}
+            />
+          </div>
 
+          {/* Salary */}
+          <div className="flex flex-col col-span-2">
+            <label className="mb-2 font-medium text-gray-700">Salary</label>
+
+            <input
+              type="number"
+              name="salary"
+              placeholder="Enter salary"
+              className="border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              onChange={handleChange}
+            />
+          </div>
+
+          {/* Button */}
+          <button className="col-span-2 bg-blue-600 hover:bg-blue-700 transition text-white py-3 rounded-xl text-lg font-semibold shadow-md">
+            Add Employee
+          </button>
+        </form>
+      </div>
     </div>
-  )
-}
+  );
+};
 
-export default AddEmployee
+export default AddEmployee;

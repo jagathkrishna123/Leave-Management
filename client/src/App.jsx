@@ -18,6 +18,7 @@ const App = () => {
       {/* <Toaster/> */}
       <Routes>
         <Route path="/" element={<Login />} />
+        
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<AdminDashboard />} />
           <Route path="admin-employee" element={<Employees />} />

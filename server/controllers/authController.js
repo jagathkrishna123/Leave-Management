@@ -1,4 +1,5 @@
 import Employee from "../models/Employee.js"
+import bcrypt from "bcrypt"
 
 export const login = async (req, res) => {
 
@@ -15,7 +16,14 @@ export const login = async (req, res) => {
       })
     }
 
-    if (user.password !== password) {
+      // compare entered password with hashed password
+    const isMatch = await bcrypt.compare(
+      password,
+      user.password
+    )
+
+    if (!isMatch) {
+
       return res.json({
         success: false,
         message: "Wrong password"

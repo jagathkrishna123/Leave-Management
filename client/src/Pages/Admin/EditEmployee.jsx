@@ -77,10 +77,7 @@ const EditEmployee = () =>  {
 
     try {
 
-      await axios.put(
-        `http://localhost:4000/api/employees/update/${id}`,
-        formData
-      )
+      await axios.put(`http://localhost:4000/api/employees/update/${id}`,formData)
 
       navigate("/admin/admin-employee")
 

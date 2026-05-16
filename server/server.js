@@ -21,7 +21,7 @@ const PORT = process.env.PORT || 4000
 
 // Middleware
 
-// Allow frontend to connect backend
+// Allows your React frontend to access backend.
 app.use(cors())
 
 // Accept JSON data

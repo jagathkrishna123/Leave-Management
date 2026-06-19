@@ -14,6 +14,7 @@ const AddEmployee = () => {
     department: "",
     joinDate: "",
     salary: "",
+    image: null,
   });
 
   const handleChange = (e) => {
@@ -23,46 +24,55 @@ const AddEmployee = () => {
     });
   };
 
-  // const handleSubmit = async (e) => {
 
-  //   e.preventDefault()
-
-  //   try {
-
-  //     await axios.post("http://localhost:4000/api/employees/add",formData)
-
-  //     navigate("/admin/admin-employee")
-
-  //   } catch (error) {
-  //     console.log(error)
-  //   }
-  // }
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
 
-    try {
-      const response = await axios.post(
-        "http://localhost:4000/api/employees/add",
-        formData,
-      );
+  e.preventDefault();
 
-      if (response.data.success) {
-        alert("Employee added successfully");
+  try {
 
-        navigate("/admin/admin-employee");
-      } else {
-        alert(response.data.message);
-      }
-    } catch (error) {
-      console.log(error);
+    const employeeData = new FormData();
 
-      alert("Something went wrong");
+    employeeData.append("name", formData.name);
+    employeeData.append("email", formData.email);
+    employeeData.append("password", formData.password);
+    employeeData.append("phone", formData.phone);
+    employeeData.append("department", formData.department);
+    employeeData.append("joinDate", formData.joinDate);
+    employeeData.append("salary", formData.salary);
+
+    employeeData.append(
+      "image",
+      formData.image
+    );
+
+    const response = await axios.post(
+      "http://localhost:4000/api/employees/add", employeeData
+    );
+
+    if (response.data.success) {
+
+      alert("Employee added successfully");
+
+      navigate("/admin/admin-employee");
+
+    } else {
+
+      alert(response.data.message);
+
     }
-  };
 
+  } catch (error) {
 
-  
+    console.log(error);
+
+    alert("Something went wrong");
+
+  }
+
+};
+
   return (
     <div className="min-h-screen bg-gray-100 flex justify-center items-start py-10">
       <div className="bg-white w-full max-w-4xl p-8 rounded-2xl shadow-xl">
@@ -77,6 +87,24 @@ const AddEmployee = () => {
 
         {/* Form */}
         <form onSubmit={handleSubmit} className="grid grid-cols-2 gap-6">
+          {/* Employee Image */}
+          <div className="flex flex-col col-span-2">
+            <label className="mb-2 font-medium text-gray-700">
+              Employee Image
+            </label>
+
+            <input
+              type="file"
+              name="image"
+              className="border border-gray-300 rounded-lg p-3"
+              onChange={(e) => {
+                setFormData({
+                  ...formData,
+                  image: e.target.files[0],
+                });
+              }}
+            />
+          </div>
           {/* Name */}
           <div className="flex flex-col">
             <label className="mb-2 font-medium text-gray-700">Full Name</label>

@@ -52,14 +52,11 @@ export const updateLeaveStatus = async (req, res) => {
 
     const leave = await Leave.findByIdAndUpdate(
       req.params.id,
-      {
-        status: req.body.status
-      },
+      { status: req.body.status },
       { new: true }
     )
 
       console.log(leave)
-
 
     res.json(leave)
 

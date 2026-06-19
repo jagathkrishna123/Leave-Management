@@ -11,7 +11,10 @@ export const addEmployee = async (req, res) => {
 
     const employee = await Employee.create({
       ...req.body,
-      password: hashedPassword
+      password: hashedPassword,
+      image: req.file
+        ? req.file.filename
+        : ""
     })
 
     res.json({
@@ -43,7 +46,7 @@ export const getEmployees = async (req, res) => {
     console.log(error)
   }
 }
-
+//find() method is used to retrieve documents from a MongoDB that match a given condition
 
 
 export const getEmployee = async (req, res) => {
@@ -91,3 +94,5 @@ export const deleteEmployee = async (req, res) => {
     console.log(error)
   }
 }
+
+

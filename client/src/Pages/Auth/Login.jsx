@@ -59,40 +59,72 @@ function Login() {
 
   return (
 
-    <div className="min-h-screen flex justify-center items-center bg-gray-100">
+<div className="min-h-screen flex justify-center items-center bg-slate-100 px-4">
 
-      <form
-        onSubmit={handleSubmit}
-        className="bg-white p-8 rounded shadow-md w-96"
-      >
+  <form
+    onSubmit={handleSubmit}
+    className="bg-white p-8 rounded-2xl shadow-lg w-full max-w-md"
+  >
 
-        <h1 className="text-3xl font-bold mb-6 text-center">
-          Login
-        </h1>
+    <div className="text-center mb-8">
 
-        <input
-          type="email"
-          name="email"
-          placeholder="Email"
-          className="w-full border p-2 mb-4"
-          onChange={handleChange}
-        />
+      <h1 className="text-3xl font-bold text-gray-800">
+        Welcome Back
+      </h1>
 
-        <input
-          type="password"
-          name="password"
-          placeholder="Password"
-          className="w-full border p-2 mb-4"
-          onChange={handleChange}
-        />
-
-        <button className="w-full bg-blue-600 text-white py-2">
-          Login
-        </button>
-
-      </form>
+      <p className="text-gray-500 mt-2">
+        Login to your account
+      </p>
 
     </div>
+
+    <div className="mb-5">
+
+      <label className="block text-sm font-medium text-gray-700 mb-2">
+        Email Address
+      </label>
+
+      <input
+        type="email"
+        name="email"
+        placeholder="Enter your email"
+        className="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition"
+        onChange={handleChange}
+      />
+
+    </div>
+
+    <div className="mb-6">
+
+      <label className="block text-sm font-medium text-gray-700 mb-2">
+        Password
+      </label>
+
+      <input
+        type="password"
+        name="password"
+        placeholder="Enter your password"
+        className="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition"
+        onChange={handleChange}
+      />
+
+    </div>
+
+    <button
+      type="submit"
+      className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg transition duration-200 shadow-md"
+    >
+      Login
+    </button>
+
+    <p className="text-center text-sm text-gray-400 mt-6">
+      Secure Employee Management System
+    </p>
+
+  </form>
+
+</div>
+
   )
 }
 

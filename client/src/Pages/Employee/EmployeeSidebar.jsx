@@ -1,21 +1,37 @@
+import React from "react";
+import { NavLink, useNavigate } from "react-router-dom";
+import {
+  LayoutDashboard,
+  CalendarCheck,
+  FileText,
+  CircleDollarSign,
+  Settings,
+  LogOut,
+} from "lucide-react"; // Using lucide-react for icons as seen in your UI
 
-import React from 'react';
-import { NavLink } from 'react-router-dom';
-import { 
-  LayoutDashboard, 
-  CalendarCheck, 
-  FileText, 
-  CircleDollarSign, 
-  Settings, 
-  LogOut 
-} from 'lucide-react'; // Using lucide-react for icons as seen in your UI
+
 
 const EmployeeSidebar = () => {
   const menuItems = [
-    { name: 'Dashboard', path: '/employee', icon: <LayoutDashboard size={20} /> },
-    { name: 'Leave', path: '/employee/my-leave', icon: <FileText size={20} /> },
-    { name: 'Apply Leave', path: '/employee/apply-leave', icon: <FileText size={20} /> },
+    {
+      name: "Dashboard",
+      path: "/employee",
+      icon: <LayoutDashboard size={20} />,
+    },
+    { name: "Leave", path: "/employee/my-leave", icon: <FileText size={20} /> },
+    {
+      name: "Apply Leave",
+      path: "/employee/apply-leave",
+      icon: <FileText size={20} />,
+    },
   ];
+
+  const navigate = useNavigate();
+
+const handleLogout = () => {
+  localStorage.removeItem("user");
+  navigate("/");
+};
 
   return (
     <div className="fixed left-0 top-0 h-screen w-64 bg-[#0a0f1e] text-white flex flex-col border-r border-gray-800">
@@ -32,7 +48,9 @@ const EmployeeSidebar = () => {
         </div>
         <div>
           <h2 className="text-sm font-semibold">David Musk</h2>
-          <p className="text-[10px] text-gray-400 uppercase tracking-wider">Employee</p>
+          <p className="text-[10px] text-gray-400 uppercase tracking-wider">
+            Employee
+          </p>
         </div>
       </div>
 
@@ -45,12 +63,12 @@ const EmployeeSidebar = () => {
           <NavLink
             key={item.name}
             to={item.path}
-            end={item.path === '/employee'}
+            end={item.path === "/employee"}
             className={({ isActive }) =>
               `flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200 ${
-                isActive 
-                ? 'bg-blue-600 text-white' 
-                : 'text-gray-400 hover:bg-[#161d31] hover:text-white'
+                isActive
+                  ? "bg-blue-600 text-white"
+                  : "text-gray-400 hover:bg-[#161d31] hover:text-white"
               }`
             }
           >
@@ -62,7 +80,10 @@ const EmployeeSidebar = () => {
 
       {/* Logout Button */}
       <div className="p-4 border-t border-gray-800">
-        <button className="flex items-center gap-3 px-4 py-3 w-full text-gray-400 hover:text-red-400 transition-colors">
+        <button
+          onClick={handleLogout}
+          className="flex items-center gap-3 px-4 py-3 w-full text-gray-400 hover:text-red-400 transition-colors"
+        >
           <LogOut size={20} />
           <span className="text-sm font-medium">Log out</span>
         </button>

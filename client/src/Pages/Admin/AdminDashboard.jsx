@@ -1,60 +1,50 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
+import {
+  Users,
+  CalendarDays,
+  CheckCircle,
+  Clock,
+  XCircle,
+  ClipboardList
+} from "lucide-react";
 
 const AdminDashboard = () => {
 
   const [employees, setEmployees] = useState([])
-
   const [leaves, setLeaves] = useState([])
 
   // Fetch Employees
-
   const fetchEmployees = async () => {
-
     try {
-
       const response = await axios.get(
         "http://localhost:4000/api/employees"
       )
-
       setEmployees(response.data)
-
     } catch (error) {
-
       console.log(error)
     }
   }
 
   // Fetch Leaves
-
   const fetchLeaves = async () => {
-
     try {
-
       const response = await axios.get(
         "http://localhost:4000/api/leaves"
       )
-
       setLeaves(response.data)
-
     } catch (error) {
-
       console.log(error)
     }
   }
 
   useEffect(() => {
-
     fetchEmployees()
-
     fetchLeaves()
-
   }, [])
 
   // Counts
-
   const totalEmployees = employees.length
-
   const totalLeaves = leaves.length
 
   const approvedLeaves = leaves.filter(
@@ -71,188 +61,325 @@ const AdminDashboard = () => {
 
   return (
 
-    <div>
+    <div className="space-y-8">
 
       {/* Heading */}
 
-      <h1 className="text-3xl font-bold mb-6">
-        Admin Dashboard
-      </h1>
+      <div>
+        <p className="text-sm font-medium text-blue-600 mb-2">
+          OVERVIEW
+        </p>
 
-      {/* Cards */}
+        <h1 className="text-3xl font-bold text-gray-800">
+          Admin Dashboard
+        </h1>
 
-      <div className="grid grid-cols-5 gap-5">
+        <p className="text-gray-500 mt-2">
+          Welcome back! Here's what's happening with your organization.
+        </p>
+      </div>
+
+
+      {/* Statistics Cards */}
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-5">
 
         {/* Total Employees */}
 
-        <div className="bg-blue-600 text-white p-5 rounded shadow">
+        <div className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition">
+          <div className="flex items-center justify-between">
 
-          <h2 className="text-lg">
+            <div className="bg-blue-50 text-blue-600 p-3 rounded-xl">
+              <Users size={24} />
+            </div>
+
+            <span className="text-xs font-medium text-blue-600 bg-blue-50 px-3 py-1 rounded-full">
+              Employees
+            </span>
+
+          </div>
+
+          <h2 className="text-sm text-gray-500 mt-5">
             Total Employees
           </h2>
 
-          <p className="text-3xl font-bold mt-3">
+          <p className="text-3xl font-bold text-gray-800 mt-1">
             {totalEmployees}
           </p>
-
         </div>
+
 
         {/* Total Leaves */}
 
-        <div className="bg-purple-600 text-white p-5 rounded shadow">
+        <div className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition">
+          <div className="flex items-center justify-between">
 
-          <h2 className="text-lg">
+            <div className="bg-emerald-50 text-emerald-600 p-3 rounded-xl">
+              <CalendarDays size={24} />
+            </div>
+
+            <span className="text-xs font-medium text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full">
+              Requests
+            </span>
+
+          </div>
+
+          <h2 className="text-sm text-gray-500 mt-5">
             Total Leaves
           </h2>
 
-          <p className="text-3xl font-bold mt-3">
+          <p className="text-3xl font-bold text-gray-800 mt-1">
             {totalLeaves}
           </p>
-
         </div>
+
 
         {/* Approved Leaves */}
 
-        <div className="bg-green-600 text-white p-5 rounded shadow">
+        <div className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition">
+          <div className="flex items-center justify-between">
 
-          <h2 className="text-lg">
-            Approved
+            <div className="bg-purple-50 text-purple-600 p-3 rounded-xl">
+              <CheckCircle size={24} />
+            </div>
+
+            <span className="text-xs font-medium text-purple-600 bg-purple-50 px-3 py-1 rounded-full">
+              Completed
+            </span>
+
+          </div>
+
+          <h2 className="text-sm text-gray-500 mt-5">
+            Approved Leaves
           </h2>
 
-          <p className="text-3xl font-bold mt-3">
+          <p className="text-3xl font-bold text-gray-800 mt-1">
             {approvedLeaves}
           </p>
-
         </div>
+
 
         {/* Pending Leaves */}
 
-        <div className="bg-yellow-500 text-white p-5 rounded shadow">
+        <div className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition">
+          <div className="flex items-center justify-between">
 
-          <h2 className="text-lg">
-            Pending
+            <div className="bg-amber-50 text-amber-600 p-3 rounded-xl">
+              <Clock size={24} />
+            </div>
+
+            <span className="text-xs font-medium text-amber-600 bg-amber-50 px-3 py-1 rounded-full">
+              Waiting
+            </span>
+
+          </div>
+
+          <h2 className="text-sm text-gray-500 mt-5">
+            Pending Leaves
           </h2>
 
-          <p className="text-3xl font-bold mt-3">
+          <p className="text-3xl font-bold text-gray-800 mt-1">
             {pendingLeaves}
           </p>
-
         </div>
+
 
         {/* Rejected Leaves */}
 
-        <div className="bg-red-600 text-white p-5 rounded shadow">
+        <div className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition">
+          <div className="flex items-center justify-between">
 
-          <h2 className="text-lg">
-            Rejected
+            <div className="bg-red-50 text-red-600 p-3 rounded-xl">
+              <XCircle size={24} />
+            </div>
+
+            <span className="text-xs font-medium text-red-600 bg-red-50 px-3 py-1 rounded-full">
+              Declined
+            </span>
+
+          </div>
+
+          <h2 className="text-sm text-gray-500 mt-5">
+            Rejected Leaves
           </h2>
 
-          <p className="text-3xl font-bold mt-3">
+          <p className="text-3xl font-bold text-gray-800 mt-1">
             {rejectedLeaves}
           </p>
-
         </div>
 
       </div>
 
+
       {/* Recent Leave Requests */}
 
-      <div className="bg-white mt-10 p-6 rounded shadow">
+      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
 
-        <h2 className="text-2xl font-bold mb-5">
-          Recent Leave Requests
-        </h2>
+        {/* Table Heading */}
 
-        <table className="w-full">
+        <div className="p-6 border-b border-gray-100 flex items-center justify-between">
 
-          <thead>
+          <div className="flex items-center gap-3">
 
-            <tr className="bg-gray-200">
+            <div className="bg-blue-50 text-blue-600 p-3 rounded-xl">
+              <ClipboardList size={22} />
+            </div>
 
-              <th className="p-3">Employee</th>
+            <div>
+              <h2 className="text-xl font-bold text-gray-800">
+                Recent Leave Requests
+              </h2>
 
-              <th>Leave Type</th>
+              <p className="text-sm text-gray-500 mt-1">
+                Latest employee leave applications
+              </p>
+            </div>
 
-              <th>From</th>
+          </div>
 
-              <th>To</th>
+          <span className="text-sm font-medium text-gray-500 bg-gray-100 px-4 py-2 rounded-lg">
+            {totalLeaves} Total
+          </span>
 
-              <th>Status</th>
+        </div>
 
-            </tr>
 
-          </thead>
+        {/* Table */}
 
-          <tbody>
+        <div className="overflow-x-auto">
 
-            {
-              leaves.slice(0, 5).map((leave) => (
+          <table className="w-full text-left">
 
-                <tr
-                  key={leave._id}
-                  className="text-center border-b"
-                >
+            <thead>
 
-                  <td className="p-3">
+              <tr className="bg-gray-50 text-gray-500 text-xs uppercase tracking-wider">
 
-                    {leave.employeeId?.name}
+                <th className="px-6 py-4 font-semibold">
+                  Employee
+                </th>
 
-                  </td>
+                <th className="px-6 py-4 font-semibold">
+                  Leave Type
+                </th>
 
-                  <td>
+                <th className="px-6 py-4 font-semibold">
+                  From Date
+                </th>
 
-                    {leave.leaveType}
+                <th className="px-6 py-4 font-semibold">
+                  To Date
+                </th>
 
-                  </td>
+                <th className="px-6 py-4 font-semibold text-center">
+                  Status
+                </th>
 
-                  <td>
+              </tr>
 
-                    {
-                      new Date(
-                        leave.fromDate
-                      ).toLocaleDateString()
-                    }
+            </thead>
 
-                  </td>
 
-                  <td>
+            <tbody>
 
-                    {
-                      new Date(
-                        leave.toDate
-                      ).toLocaleDateString()
-                    }
+              {
+                leaves.slice(0, 5).map((leave) => (
 
-                  </td>
+                  <tr
+                    key={leave._id}
+                    className="border-b border-gray-100 hover:bg-gray-50 transition"
+                  >
 
-                  <td>
+                    <td className="px-6 py-5">
 
-                    <span
-                      className={`
-                        px-3 py-1 rounded text-white
+                      <div className="flex items-center gap-3">
 
-                        ${leave.status === "Approved"
-                          ? "bg-green-600"
-                          : leave.status === "Rejected"
-                          ? "bg-red-600"
-                          : "bg-yellow-500"
-                        }
-                      `}
-                    >
+                        <div className="w-10 h-10 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center font-bold">
+                          {leave.employeeId?.name?.charAt(0).toUpperCase()}
+                        </div>
 
-                      {leave.status}
+                        <span className="font-semibold text-gray-800">
+                          {leave.employeeId?.name}
+                        </span>
 
-                    </span>
+                      </div>
 
-                  </td>
+                    </td>
 
-                </tr>
-              ))
-            }
 
-          </tbody>
+                    <td className="px-6 py-5">
 
-        </table>
+                      <span className="text-sm text-gray-600 font-medium">
+                        {leave.leaveType}
+                      </span>
+
+                    </td>
+
+
+                    <td className="px-6 py-5 text-sm text-gray-600">
+                      {new Date(leave.fromDate).toLocaleDateString()}
+                    </td>
+
+
+                    <td className="px-6 py-5 text-sm text-gray-600">
+                      {new Date(leave.toDate).toLocaleDateString()}
+                    </td>
+
+
+                    <td className="px-6 py-5 text-center">
+
+                      <span
+                        className={`
+                          inline-flex items-center gap-2
+                          px-3 py-1.5 rounded-full text-xs font-semibold
+
+                          ${leave.status === "Approved"
+                            ? "bg-green-50 text-green-700"
+                            : leave.status === "Rejected"
+                            ? "bg-red-50 text-red-700"
+                            : "bg-amber-50 text-amber-700"
+                          }
+                        `}
+                      >
+
+                        <span className={`w-1.5 h-1.5 rounded-full ${
+                          leave.status === "Approved"
+                            ? "bg-green-600"
+                            : leave.status === "Rejected"
+                            ? "bg-red-600"
+                            : "bg-amber-500"
+                        }`}></span>
+
+                        {leave.status}
+
+                      </span>
+
+                    </td>
+
+                  </tr>
+
+                ))
+              }
+
+            </tbody>
+
+          </table>
+
+          {leaves.length === 0 && (
+            <div className="py-16 text-center">
+              <ClipboardList
+                size={40}
+                className="mx-auto text-gray-300 mb-3"
+              />
+              <p className="text-gray-500 font-medium">
+                No leave requests found
+              </p>
+              <p className="text-sm text-gray-400 mt-1">
+                Leave applications will appear here.
+              </p>
+            </div>
+          )}
+
+        </div>
 
       </div>
 

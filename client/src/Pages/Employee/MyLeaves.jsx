@@ -27,86 +27,66 @@ const MyLeaves = () => {
     fetchLeaves()
   }, [])
   return (
-     <div>
+    <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
 
-      <h1 className="text-3xl font-bold mb-6">
-        My Leaves
-      </h1>
+  <h1 className="text-2xl font-bold mb-6 text-gray-800">
+    My Leaves
+  </h1>
 
-      <table className="w-full bg-white shadow rounded">
+  <div className="overflow-x-auto">
+    <table className="w-full text-sm text-left">
 
-        <thead>
+      <thead>
+        <tr className="bg-gray-50 text-gray-600 border-b">
+          <th className="p-4">Leave Type</th>
+          <th className="p-4">From</th>
+          <th className="p-4">To</th>
+          <th className="p-4">Reason</th>
+          <th className="p-4">Status</th>
+        </tr>
+      </thead>
 
-          <tr className="bg-gray-200">
+      <tbody>
+        {leaves.map((leave) => (
+          <tr
+            key={leave._id}
+            className="border-b border-gray-100 hover:bg-gray-50 transition"
+          >
+            <td className="p-4 font-medium text-gray-800">
+              {leave.leaveType}
+            </td>
 
-            <th className="p-3">Leave Type</th>
-            <th>From</th>
-            <th>To</th>
-            <th>Reason</th>
-            <th>Status</th>
+            <td className="p-4 text-gray-600">
+              {new Date(leave.fromDate).toLocaleDateString()}
+            </td>
 
+            <td className="p-4 text-gray-600">
+              {new Date(leave.toDate).toLocaleDateString()}
+            </td>
+
+            <td className="p-4 text-gray-600">
+              {leave.reason}
+            </td>
+
+            <td className="p-4">
+              <span className={`px-3 py-1 rounded-full text-xs font-semibold ${
+                leave.status === "Approved"
+                  ? "bg-green-100 text-green-700"
+                  : leave.status === "Rejected"
+                  ? "bg-red-100 text-red-700"
+                  : "bg-yellow-100 text-yellow-700"
+              }`}>
+                {leave.status}
+              </span>
+            </td>
           </tr>
+        ))}
+      </tbody>
 
-        </thead>
+    </table>
+  </div>
 
-        <tbody>
-
-          {
-            leaves.map((leave) => (
-
-              <tr
-                key={leave._id}
-                className="text-center border-b"
-              >
-
-                <td className="p-3">
-                  {leave.leaveType}
-                </td>
-
-                <td>
-                  {new Date(leave.fromDate)
-                    .toLocaleDateString()}
-                </td>
-
-                <td>
-                  {new Date(leave.toDate)
-                    .toLocaleDateString()}
-                </td>
-
-                <td>
-                  {leave.reason}
-                </td>
-
-                <td>
-
-                  <span
-                    className={`
-                      px-3 py-1 rounded text-white
-
-                      ${leave.status === "Approved"
-                        ? "bg-green-600"
-                        : leave.status === "Rejected"
-                        ? "bg-red-600"
-                        : "bg-yellow-500"
-                      }
-                    `}
-                  >
-
-                    {leave.status}
-
-                  </span>
-
-                </td>
-
-              </tr>
-            ))
-          }
-
-        </tbody>
-
-      </table>
-
-    </div>
+</div>
   )
 }
 
